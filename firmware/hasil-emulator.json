@@ -1,0 +1,16 @@
+{
+ "langkah": 105120,
+ "hari": 365,
+ "keputusan_sama": 100.0,
+ "selisih_muatan_maks": 5.410667597516294e-06,
+ "solar_emulator": 1918.1715,
+ "solar_simulasi": 1918.1715,
+ "beda_kW": 3.9800389622257626e-05,
+ "beda_kWh": 0.00013448048741793173,
+ "instruksi_rata": 248201.2142857143,
+ "instruksi_maks": 265289,
+ "tumpukan_byte": 304,
+ "flash_byte": 5968,
+ "gagal": 0,
+ "detik": 126.04330849647522
+}
