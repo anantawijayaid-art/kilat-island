@@ -1,0 +1,11 @@
+{"version":1,"author":"KILAT-ISLAND","editor":"wokwi","parts":[
+{"type":"board-esp32-devkit-c-v4","id":"esp","top":0,"left":0,"attrs":{}},
+{"type":"wokwi-led","id":"hijau","top":-10,"left":170,"attrs":{"color":"green"}},
+{"type":"wokwi-led","id":"merah","top":-10,"left":220,"attrs":{"color":"red"}},
+{"type":"wokwi-resistor","id":"r1","top":70,"left":150,"attrs":{"value":"220"}},
+{"type":"wokwi-resistor","id":"r2","top":100,"left":205,"attrs":{"value":"220"}},
+{"type":"wokwi-potentiometer","id":"knob","top":60,"left":-150,"attrs":{"value":"0.1"}}],
+"connections":[["esp:TX","$serialMonitor:RX","",[]],["esp:RX","$serialMonitor:TX","",[]],
+["esp:18","r1:1","green",["h0"]],["r1:2","hijau:A","green",["v0"]],["esp:19","r2:1","red",["h0"]],["r2:2","merah:A","red",["v0"]],
+["hijau:C","esp:GND.2","black",["v0"]],["merah:C","esp:GND.2","black",["v0"]],
+["knob:SIG","esp:34","orange",["v0"]],["knob:VCC","esp:3V3","red",["v0"]],["knob:GND","esp:GND.1","black",["v0"]]]}
