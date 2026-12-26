@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "author": "KILAT-ISLAND",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "board-esp32-devkit-c-v4",
+   "id": "esp",
+   "top": 0,
+   "left": 0,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-led",
+   "id": "cocok",
+   "top": -20,
+   "left": 150,
+   "attrs": {
+    "color": "green"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "genset",
+   "top": 40,
+   "left": 190,
+   "attrs": {
+    "color": "red"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "esp:TX",
+   "$serialMonitor:RX",
+   "",
+   []
+  ],
+  [
+   "esp:RX",
+   "$serialMonitor:TX",
+   "",
+   []
+  ],
+  [
+   "esp:18",
+   "cocok:A",
+   "green",
+   []
+  ],
+  [
+   "esp:19",
+   "genset:A",
+   "red",
+   []
+  ],
+  [
+   "cocok:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "genset:C",
+   "esp:GND.2",
+   "black",
+   []
+  ]
+ ]
+}
