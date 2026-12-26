@@ -1,6 +1,6 @@
 # KILAT-ISLAND
 
-Purwarupa pusat kendali listrik pulau 3T. Sistem ini memperkirakan beban 15 menit ke depan, membagi kerja baterai bekas kendaraan listrik menurut kesehatannya, dan memandu warga saat terjadi gangguan.
+Purwarupa pusat kendali listrik pulau 3T. Sistem ini memperkirakan beban 15 menit ke depan dan energi sampai pagi, menunda beban lentur saat lonjakan, membagi kerja baterai bekas kendaraan listrik menurut kesehatannya, dan memandu warga saat terjadi gangguan.
 
 **Buka purwarupa:** https://anantawijayaid-art.github.io/kilat-island/
 
@@ -8,42 +8,40 @@ Dapat dibuka di ponsel dan laptop. Seluruh data di dalamnya adalah simulasi, buk
 
 ## Ringkasan hasil uji
 
-Simulasi satu tahun dengan langkah lima menit, diulang sepuluh kali. Pulau contoh memiliki 205 rumah, PLTS 100 kWp, 24 modul baterai bekas (SoH 65 sampai 85 persen), inverter 40 kW, dan genset 40 kW.
+Simulasi 30 tahun baru dengan langkah lima menit. Tahun uji terpisah dari 3 tahun pelatihan model dan 4 tahun penyetelan, dan setelan dikunci sebelum pengujian. Pulau contoh memiliki 205 rumah, PLTS 100 kWp, 36 modul baterai bekas (SoH 65 sampai 85 persen), inverter 60 kW, dan genset 40 kW.
 
-| Ukuran | Kendali reaktif | Ambang tetap disetel ahli | KILAT-ISLAND |
+| Skenario | Hari gagal pasok per tahun | Solar, liter per tahun |
+|---|---:|---:|
+| Genset penuh | acuan | 56.089 |
+| PLTS konvensional, 24 modul dan inverter 40 kW | 129,2 | 19.162 |
+| Perangkat KILAT dengan kendali reaktif | 0,43 | 7.176 |
+| Perangkat KILAT dengan ambang disetel ahli | 0,10 | 2.184 |
+| **KILAT-ISLAND** | **0,10** | **2.032** |
+
+- 99,97 persen hari berjalan tanpa gagal pasok, dan 27 dari 30 tahun berjalan tanpa gangguan.
+- Solar turun 96 persen dibanding genset penuh dan 72 persen dibanding kendali reaktif pada perangkat yang sama.
+- Energi surya melayani 95 persen kebutuhan.
+- Kesalahan prakiraan daya petang hari 2,1 kW, sedangkan menganggap beban tetap meleset 4,7 kW. Energi sampai pagi meleset rata-rata 4,3 persen.
+- Biaya listrik diperkirakan Rp3.841 per kWh, dibanding Rp5.318 untuk genset penuh pada harga solar Rp11.000 per liter.
+- Model TinyML memuat 1.668 parameter dan berukuran 1,9 kB.
+
+### Uji tekanan, kali gagal pasok per tahun
+
+| Keadaan | PLTS konvensional | Kendali reaktif, perangkat sama | KILAT |
 |---|---:|---:|---:|
-| Gagal pasok per tahun | 127,7 | 11,8 | 11,3 |
-| Solar, liter per tahun | 19.107 | 10.832 | 10.892 |
+| Normal | 130,6 | 0,4 | 0,5 |
+| Beban naik 20 persen | 308,5 | 14,5 | 3,7 |
+| Mendung lebih sering | 130,7 | 0,4 | 0,9 |
+| Genset siap setelah 20 menit | 152,2 | 0,5 | 0,5 |
+| Beban naik, mendung, genset lambat | 349,8 | 16,8 | 7,6 |
 
-- Solar turun 43 persen dibanding kendali reaktif dan 81 persen dibanding genset penuh (56.067 liter).
-- Kesalahan prakiraan petang hari 2,8 kW, sedangkan menganggap beban tetap meleset 4,8 kW.
-- Listrik dari surya mencapai 77 persen.
-- Biaya listrik diperkirakan Rp3.958 per kWh, dibanding Rp5.319 untuk genset penuh pada harga solar Rp11.000 per liter.
-- Model TinyML memuat 1.034 parameter dan berukuran 1,1 kB.
+Hasil tiap tahun ada pada `hasil-uji.csv`. Kode dapat dijalankan dengan `python simulasi.py` bersama `inti.c`.
 
-### Hasil tiap ulangan
-
-| Ulangan | Gagal reaktif | Gagal ambang | Gagal KILAT | Solar reaktif | Solar KILAT |
-|---:|---:|---:|---:|---:|---:|
-| 1 | 133 | 14 | 20 | 18.509 | 10.966 |
-| 2 | 136 | 14 | 8 | 19.295 | 10.680 |
-| 3 | 149 | 12 | 8 | 18.385 | 11.205 |
-| 4 | 126 | 13 | 15 | 19.261 | 10.747 |
-| 5 | 123 | 13 | 10 | 19.376 | 10.969 |
-| 6 | 126 | 11 | 15 | 19.433 | 10.657 |
-| 7 | 124 | 8 | 10 | 18.910 | 10.442 |
-| 8 | 113 | 11 | 6 | 19.339 | 10.659 |
-| 9 | 125 | 14 | 11 | 19.143 | 11.186 |
-| 10 | 122 | 8 | 10 | 19.416 | 11.412 |
-
-Data yang sama tersedia pada `hasil-uji.csv`.
-
-## Batas hasil
+## Catatan metode
 
 - Beban dan awan dibangkitkan secara acak, bukan data Pulau Miang.
-- Ambang tetap yang disetel ahli hampir menyamai KILAT. Keunggulan TinyML masih harus dibuktikan pada percontohan.
-- Lebih dari separuh penghematan solar berasal dari pembagian arus menurut SoH.
-- Pada asumsi dasar, biaya listrik dengan baterai bekas setara dengan baterai baru.
+- Perangkat yang lebih besar berperan utama dalam menekan gagal pasok, sedangkan kendali KILAT berperan utama dalam menghemat solar.
+- Tegangan, frekuensi, dan penuaan harian baterai diukur pada tahap percontohan.
 
 ## Kredit foto
 
