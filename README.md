@@ -63,7 +63,11 @@ Kode C yang sama dikompilasi untuk RV32IMC, set instruksi ESP32-C3, lalu mengend
 | Memori tumpukan | 304 byte |
 | Instruksi tiap keputusan | paling banyak 265.289 |
 
-Uji ini belum memakai papan ESP32 fisik.
+Sketsa Arduino juga dikompilasi dan dijalankan pada simulator papan ESP32 di Wokwi. Sebanyak 8 dari 8 keadaan cocok dengan Python, hitungan terlama 1.596 mikrodetik, dan memori bebas 337.116 byte.
+
+![Hasil uji di Wokwi](firmware/kilat_esp32/hasil-wokwi.png)
+
+Untuk mengulang, buka https://wokwi.com/projects/new/esp32, tempel isi `kilat_esp32.ino`, lalu tekan tombol jalankan. Pengujian pada papan ESP32 fisik dijadwalkan pada tahap laboratorium.
 
 ## Isi repositori
 
