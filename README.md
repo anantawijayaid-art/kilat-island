@@ -4,6 +4,8 @@ Purwarupa pusat kendali listrik pulau 3T. Sistem ini memperkirakan beban 15 meni
 
 **Buka purwarupa:** https://anantawijayaid-art.github.io/kilat-island/
 
+**Putar model 3D:** https://anantawijayaid-art.github.io/kilat-island/3d.html
+
 Dapat dibuka di ponsel dan laptop. Seluruh data di dalamnya adalah simulasi, bukan pengukuran lapangan.
 
 ## Ringkasan hasil uji
@@ -67,13 +69,14 @@ Sketsa Arduino juga dikompilasi dan dijalankan pada simulator papan ESP32 di Wok
 
 ![Hasil uji di Wokwi](firmware/kilat_esp32/hasil-wokwi.png)
 
-Untuk mengulang, buka https://wokwi.com/projects/new/esp32, tempel isi `kilat_esp32.ino`, lalu tekan tombol jalankan. Pengujian pada papan ESP32 fisik dijadwalkan pada tahap laboratorium.
+Untuk mengulang, buka https://wokwi.com/projects/new/esp32, tempel isi `kilat_esp32.ino`, lalu tekan tombol jalankan. Sketsa `firmware/uji_fisik/` memutar satu hari penuh. Di Wokwi hasilnya 288 dari 288 keputusan sama dengan waktu hitung terlama 1.577 mikrodetik. Papan ESP32 fisik belum diuji, dan langkahnya ada di `firmware/uji_fisik/PANDUAN.md`.
 
 ## Isi repositori
 
 | Berkas | Isi |
 |---|---|
 | `index.html` | Purwarupa |
+| `3d.html`, `pulau.glb`, `kotak.glb` | Model 3D interaktif, rancangan dan bukan foto alat jadi |
 | `simulasi.py`, `inti.c`, `hasil-uji.csv` | Simulasi utama dan hasil 30 tahun |
 | `uji-ketahanan.csv`, `ringkasan-ketahanan.json`, `beban_ramp.py` | Hasil uji ketahanan dan daftar peralatan RAMP |
 | `firmware/kilat.c`, `kilat.h`, `kilat_model.h` | Kendali dan bobot model |
